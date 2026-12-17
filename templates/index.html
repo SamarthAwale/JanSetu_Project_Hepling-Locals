@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="app_title">JanSetu – AI Citizen Grievance Portal</title>
+  <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+  <div class="gov-top-bar"></div>
+
+  <nav class="navbar">
+    <a href="/" class="brand">
+      <div class="brand-emblem">जन</div>
+      <div class="brand-text">
+        <h1 data-i18n="app_title">JanSetu</h1>
+        <p data-i18n="tagline">AI-Powered Citizen Grievance Redressal</p>
+      </div>
+    </a>
+
+    <div class="nav-controls">
+      <select id="lang-select" class="lang-select">
+        <option value="en">English (EN)</option>
+        <option value="hi">हिंदी (HI)</option>
+        <option value="mr">मराठी (MR)</option>
+        <option value="kn">ಕನ್ನಡ (KN)</option>
+        <option value="bn">বাংলা (BN)</option>
+      </select>
+
+      <button id="theme-toggle" class="theme-toggle-btn">🌙</button>
+
+      <span id="nav-user-greeting"></span>
+      <a href="/login/" class="btn btn-outline" data-i18n="login">Login</a>
+      <a href="/register/" class="btn btn-primary" data-i18n="register">Register</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <!-- Hero Banner -->
+    <div class="glass-card mb-4 text-center" style="background: linear-gradient(135deg, rgba(30,58,138,0.05), rgba(15,118,110,0.08)); padding: 3rem 1.5rem;">
+      <h1 style="font-size: 2.5rem; font-weight: 800; color: var(--primary); margin-bottom: 0.8rem;" data-i18n="app_title">
+        JanSetu – AI-Powered Grievance Portal
+      </h1>
+      <p style="font-size: 1.15rem; color: var(--text-muted); max-width: 780px; margin: 0 auto 1.8rem auto;" data-i18n="tagline">
+        Bridge between Citizens, Validators, and Officials. Powered by Google Gemini AI for instant voice intake, PII sanitization, automatic category verification, and priority scoring.
+      </p>
+
+      <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+        <a href="/register/" class="btn btn-primary" style="padding: 0.8rem 1.8rem; font-size: 1rem;">
+          📢 File a Grievance Now
+        </a>
+        <a href="/track/" class="btn btn-secondary" style="padding: 0.8rem 1.8rem; font-size: 1rem;">
+          🔍 Track Complaint Status
+        </a>
+      </div>
+    </div>
+
+    <!-- Quick Portal Switcher Cards -->
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-bottom: 2.5rem;">
+      <div class="glass-card text-center">
+        <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">👥</div>
+        <h3 style="color: var(--primary); font-weight: 700;" data-i18n="citizen_portal">Citizen Portal</h3>
+        <p style="font-size: 0.88rem; color: var(--text-muted); margin: 0.6rem 0 1.2rem 0;">
+          Submit voice or text complaints, auto-detect location, upload evidence photos, and track tracking PIN & SHA-256 hash.
+        </p>
+        <a href="/citizen-dashboard/" class="btn btn-outline" style="width: 100%; justify-content: center;">Enter Citizen Dashboard →</a>
+      </div>
+
+      <div class="glass-card text-center">
+        <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">🔍</div>
+        <h3 style="color: var(--secondary); font-weight: 700;" data-i18n="validator_portal">Validator Portal</h3>
+        <p style="font-size: 0.88rem; color: var(--text-muted); margin: 0.6rem 0 1.2rem 0;">
+          Review pending audio transcripts, inspect PII removal, verify authentic reports, and forward to officials.
+        </p>
+        <a href="/validator-dashboard/" class="btn btn-outline" style="width: 100%; justify-content: center;">Enter Validator Desk →</a>
+      </div>
+
+      <div class="glass-card text-center">
+        <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">🏛</div>
+        <h3 style="color: var(--primary); font-weight: 700;" data-i18n="official_portal">Official Portal</h3>
+        <p style="font-size: 0.88rem; color: var(--text-muted); margin: 0.6rem 0 1.2rem 0;">
+          Departmental resolution desk with priority sorting, live category search, urgency filters, and status updating.
+        </p>
+        <a href="/official-dashboard/" class="btn btn-outline" style="width: 100%; justify-content: center;">Enter Official Portal →</a>
+      </div>
+    </div>
+
+    <!-- Live Analytics Bar -->
+    <div class="glass-card mb-4">
+      <h3 style="color: var(--primary); margin-bottom: 1rem;">📊 Platform Statistics & Resolution Metrics</h3>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon">📄</div>
+          <div class="stat-info">
+            <h4 id="home-total">--</h4>
+            <p>Total Complaints</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background: #fef3c7; color: #b45309;">⏳</div>
+          <div class="stat-info">
+            <h4 id="home-pending">--</h4>
+            <p>Pending Validation</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background: #dbeafe; color: #1e40af;">🔎</div>
+          <div class="stat-info">
+            <h4 id="home-verified">--</h4>
+            <p>Verified</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background: #d1fae5; color: #065f46;">✅</div>
+          <div class="stat-info">
+            <h4 id="home-resolved">--</h4>
+            <p>Resolved</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2026 JanSetu AI – Citizen Grievance Management System | Department of Public Governance & AI Innovation</p>
+  </footer>
+
+  <script src="/static/js/i18n.js"></script>
+  <script src="/static/js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      try {
+        const data = await apiFetch('/api/analytics/');
+        if (document.getElementById('home-total')) document.getElementById('home-total').innerText = data.total_complaints;
+        if (document.getElementById('home-pending')) document.getElementById('home-pending').innerText = data.status_counts['Pending Validation'] || 0;
+        if (document.getElementById('home-verified')) document.getElementById('home-verified').innerText = data.status_counts['Verified'] || 0;
+        if (document.getElementById('home-resolved')) document.getElementById('home-resolved').innerText = data.status_counts['Resolved'] || 0;
+      } catch (err) {
+        console.log("Analytics loading error:", err);
+      }
+    });
+  </script>
+</body>
+</html>

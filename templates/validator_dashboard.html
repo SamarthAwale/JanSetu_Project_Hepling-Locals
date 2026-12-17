@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="validator_portal">Validator Dashboard – JanSetu</title>
+  <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+  <div class="gov-top-bar"></div>
+
+  <nav class="navbar">
+    <a href="/" class="brand">
+      <div class="brand-emblem">जन</div>
+      <div class="brand-text">
+        <h1 data-i18n="app_title">JanSetu</h1>
+        <p data-i18n="validator_portal">Validator Desk</p>
+      </div>
+    </a>
+
+    <div class="nav-controls">
+      <select id="lang-select" class="lang-select">
+        <option value="en">English (EN)</option>
+        <option value="hi">हिंदी (HI)</option>
+        <option value="mr">मराठी (MR)</option>
+        <option value="kn">ಕನ್ನಡ (KN)</option>
+        <option value="bn">বাংলা (BN)</option>
+      </select>
+      <button id="theme-toggle" class="theme-toggle-btn">🌙</button>
+      <span id="nav-user-greeting"></span>
+      <button onclick="logoutUser()" class="btn btn-outline" data-i18n="logout">Logout</button>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="glass-card mb-4" style="background: linear-gradient(135deg, rgba(15,118,110,0.08), rgba(30,58,138,0.05));">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;">
+        <div>
+          <h2 style="color: var(--secondary); font-weight: 700;">🔍 Grievance Validation Console</h2>
+          <p class="text-muted" style="font-size: 0.88rem;">Review pending citizen submissions, listen to audio recordings, verify PII removal, and validate complaints.</p>
+        </div>
+        <div class="stat-card" style="padding: 0.8rem 1.4rem;">
+          <div class="stat-icon" style="background: #fef3c7; color: #b45309; width: 40px; height: 40px; font-size: 1.2rem;">⏳</div>
+          <div>
+            <h4 id="pending-count" style="font-size: 1.3rem;">0</h4>
+            <p style="font-size: 0.78rem;" class="text-muted">Pending Review</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pending Verification Queue -->
+    <div id="pending-queue">
+      <div class="text-muted p-4 text-center">Loading pending queue...</div>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2026 JanSetu AI – Validator Desk</p>
+  </footer>
+
+  <script src="/static/js/i18n.js"></script>
+  <script src="/static/js/app.js"></script>
+  <script src="/static/js/validator.js"></script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="track_grievance">Track Grievance – JanSetu</title>
+  <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+  <div class="gov-top-bar"></div>
+
+  <nav class="navbar">
+    <a href="/" class="brand">
+      <div class="brand-emblem">जन</div>
+      <div class="brand-text">
+        <h1 data-i18n="app_title">JanSetu</h1>
+        <p data-i18n="tagline">Public Tracking Desk</p>
+      </div>
+    </a>
+
+    <div class="nav-controls">
+      <select id="lang-select" class="lang-select">
+        <option value="en">English (EN)</option>
+        <option value="hi">हिंदी (HI)</option>
+        <option value="mr">मराठी (MR)</option>
+        <option value="kn">ಕನ್ನಡ (KN)</option>
+        <option value="bn">বাংলা (BN)</option>
+      </select>
+      <button id="theme-toggle" class="theme-toggle-btn">🌙</button>
+      <a href="/login/" class="btn btn-outline" data-i18n="login">Login</a>
+    </div>
+  </nav>
+
+  <div class="container" style="max-width: 800px;">
+    <div class="glass-card mb-4 text-center">
+      <div style="font-size: 3rem; margin-bottom: 0.5rem;">🔍</div>
+      <h2 style="color: var(--primary);" data-i18n="track_grievance">Public Grievance Status Tracker</h2>
+      <p class="text-muted" style="font-size: 0.9rem; margin-top: 4px;">Enter your Complaint ID (e.g. JS-2026-8921) and optional 6-digit PIN to check live status.</p>
+
+      <form id="track-form" style="display: flex; gap: 10px; margin-top: 1.5rem; flex-wrap: wrap;">
+        <input type="text" id="track-id" class="form-control" style="flex: 2; min-width: 220px;" placeholder="Complaint ID (e.g. JS-2026-8921)" required>
+        <input type="text" id="track-pin" class="form-control" style="flex: 1; min-width: 140px;" placeholder="6-Digit PIN (Optional)">
+        <button type="submit" id="track-btn" class="btn btn-primary" style="padding: 0.75rem 1.5rem;">
+          Track Status
+        </button>
+      </form>
+    </div>
+
+    <!-- Tracking Result Box -->
+    <div id="tracking-result"></div>
+  </div>
+
+  <footer>
+    <p>© 2026 JanSetu AI – Public Governance Tracking Engine</p>
+  </footer>
+
+  <script src="/static/js/i18n.js"></script>
+  <script src="/static/js/app.js"></script>
+  <script>
+    document.getElementById('track-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const cid = document.getElementById('track-id').value.trim();
+      const pin = document.getElementById('track-pin').value.trim();
+      const resultBox = document.getElementById('tracking-result');
+
+      resultBox.innerHTML = `<div class="text-muted text-center p-4">Fetching grievance records...</div>`;
+
+      try {
+        const url = `/api/complaints/track/?id=${encodeURIComponent(cid)}&pin=${encodeURIComponent(pin)}`;
+        const data = await apiFetch(url);
+        const c = data.complaint;
+
+        resultBox.innerHTML = `
+          <div class="glass-card mb-4" style="border-left: 5px solid var(--primary);">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 10px;">
+              <div>
+                <h3 style="color: var(--primary);">${c.complaint_id}</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted);">Filed by: ${c.citizen_name} | Created: ${new Date(c.created_at).toLocaleString()}</p>
+              </div>
+              <div>
+                <span class="badge badge-${c.status.toLowerCase().replace(' ', '-')}">${c.status}</span>
+                <span class="urgency-badge ${c.urgency_score >= 8 ? 'urgency-high' : c.urgency_score >= 5 ? 'urgency-med' : 'urgency-low'}" style="margin-left: 6px;">
+                  Urgency: ${c.urgency_score}/10
+                </span>
+              </div>
+            </div>
+
+            <div style="margin: 1rem 0;">
+              <p><strong>Category:</strong> ${c.category}</p>
+              <p style="margin-top: 4px;"><strong>AI Summary:</strong> ${c.summary}</p>
+              <p style="margin-top: 4px; font-size: 0.85rem; color: var(--text-muted);">📍 <strong>Address:</strong> ${c.address}</p>
+            </div>
+
+            <div style="background: var(--bg-body); padding: 0.8rem; border-radius: 8px; font-size: 0.82rem; font-family: monospace; border: 1px solid var(--border-color); margin-bottom: 1rem;">
+              <div><strong>6-Digit Tracking PIN:</strong> <span style="color: var(--secondary); font-weight: bold;">${c.complaint_pin}</span></div>
+              <div style="word-break: break-all;"><strong>SHA-256 Hash:</strong> ${c.sha256_hash}</div>
+            </div>
+
+            <h5 style="color: var(--primary); margin-bottom: 0.8rem;">Grievance Workflow Timeline</h5>
+            <div class="timeline">
+              <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                  <strong>1. Submission & AI Processing</strong>
+                  <p style="font-size: 0.85rem; color: var(--text-muted);">${new Date(c.created_at).toLocaleString()} - PII scrubbed & priority score assigned.</p>
+                </div>
+              </div>
+
+              <div class="timeline-item">
+                <div class="timeline-dot" style="background: ${c.status !== 'Pending Validation' ? 'var(--info)' : 'var(--border-color)'};"></div>
+                <div class="timeline-content">
+                  <strong>2. Validator Review: ${c.status === 'Pending Validation' ? 'In Queue' : c.status}</strong>
+                  ${c.validator_remarks ? `<p style="font-size: 0.85rem;">Validator Remarks: ${c.validator_remarks}</p>` : ''}
+                </div>
+              </div>
+
+              ${c.status === 'Resolved' || c.official_remarks ? `
+              <div class="timeline-item">
+                <div class="timeline-dot" style="background: var(--success);"></div>
+                <div class="timeline-content">
+                  <strong>3. Official Department Resolution</strong>
+                  <p style="font-size: 0.85rem;">Action Taken: ${c.official_remarks}</p>
+                </div>
+              </div>` : ''}
+            </div>
+          </div>
+        `;
+      } catch (err) {
+        resultBox.innerHTML = `
+          <div class="glass-card text-center p-4" style="border-left: 4px solid var(--danger);">
+            <h4 style="color: var(--danger);">Unable to Find Grievance</h4>
+            <p>${err.message}</p>
+          </div>
+        `;
+      }
+    });
+  </script>
+</body>
+</html>

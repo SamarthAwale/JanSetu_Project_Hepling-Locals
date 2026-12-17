@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="official_portal">Official Dashboard – JanSetu</title>
+  <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+  <div class="gov-top-bar"></div>
+
+  <nav class="navbar">
+    <a href="/" class="brand">
+      <div class="brand-emblem">जन</div>
+      <div class="brand-text">
+        <h1 data-i18n="app_title">JanSetu</h1>
+        <p data-i18n="official_portal">Official Department Portal</p>
+      </div>
+    </a>
+
+    <div class="nav-controls">
+      <select id="lang-select" class="lang-select">
+        <option value="en">English (EN)</option>
+        <option value="hi">हिंदी (HI)</option>
+        <option value="mr">मराठी (MR)</option>
+        <option value="kn">ಕನ್ನಡ (KN)</option>
+        <option value="bn">বাংলা (BN)</option>
+      </select>
+      <button id="theme-toggle" class="theme-toggle-btn">🌙</button>
+      <span id="nav-user-greeting"></span>
+      <button onclick="logoutUser()" class="btn btn-outline" data-i18n="logout">Logout</button>
+    </div>
+  </nav>
+
+  <div class="container">
+    <!-- Live Analytics Bar -->
+    <div class="stats-grid mb-4">
+      <div class="stat-card">
+        <div class="stat-icon">📑</div>
+        <div class="stat-info">
+          <h4 id="stat-total">--</h4>
+          <p>Total Registered</p>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon" style="background: #fef3c7; color: #b45309;">⏳</div>
+        <div class="stat-info">
+          <h4 id="stat-pending">--</h4>
+          <p>Pending Validation</p>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon" style="background: #dbeafe; color: #1e40af;">🔍</div>
+        <div class="stat-info">
+          <h4 id="stat-verified">--</h4>
+          <p>Verified Queue</p>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon" style="background: #d1fae5; color: #065f46;">✅</div>
+        <div class="stat-info">
+          <h4 id="stat-resolved">--</h4>
+          <p>Resolved</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Search & Filter Console -->
+    <div class="glass-card mb-4">
+      <h3 style="color: var(--primary); margin-bottom: 1rem;">🔍 Search & Departmental Filters</h3>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+        <div class="form-group">
+          <label>Keyword Search</label>
+          <input type="text" id="search-input" class="form-control" placeholder="Search ID, keyword, landmark, citizen name...">
+        </div>
+
+        <div class="form-group">
+          <label>Filter Category</label>
+          <select id="category-filter" class="form-control">
+            <option value="All">All Categories</option>
+            <option value="Sanitation & Garbage">Sanitation & Garbage</option>
+            <option value="Roads & Infrastructure">Roads & Infrastructure</option>
+            <option value="Water Supply & Sewage">Water Supply & Sewage</option>
+            <option value="Electricity & Street Lighting">Electricity & Street Lighting</option>
+            <option value="Public Safety & Crime">Public Safety & Crime</option>
+            <option value="Public Transport">Public Transport</option>
+            <option value="Healthcare & Hospitals">Healthcare & Hospitals</option>
+            <option value="Education & Schools">Education & Schools</option>
+            <option value="General Grievance">General Grievance</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Filter Status</label>
+          <select id="status-filter" class="form-control">
+            <option value="">Verified & Resolved</option>
+            <option value="Verified">Verified Only (Action Needed)</option>
+            <option value="Resolved">Resolved Only</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Min Urgency Score</label>
+          <select id="urgency-filter" class="form-control">
+            <option value="">All Scores (1 - 10)</option>
+            <option value="8">High Priority (Score >= 8)</option>
+            <option value="5">Medium Priority (Score >= 5)</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Official Resolution Queue -->
+    <div id="official-queue">
+      <div class="text-muted p-4 text-center">Loading verified queue...</div>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2026 JanSetu AI – Public Official Departmental Portal</p>
+  </footer>
+
+  <script src="/static/js/i18n.js"></script>
+  <script src="/static/js/app.js"></script>
+  <script src="/static/js/official.js"></script>
+</body>
+</html>

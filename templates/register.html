@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="register">JanSetu Registration</title>
+  <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+  <div class="gov-top-bar"></div>
+
+  <nav class="navbar">
+    <a href="/" class="brand">
+      <div class="brand-emblem">जन</div>
+      <div class="brand-text">
+        <h1 data-i18n="app_title">JanSetu</h1>
+        <p data-i18n="tagline">Citizen Grievance Redressal</p>
+      </div>
+    </a>
+
+    <div class="nav-controls">
+      <select id="lang-select" class="lang-select">
+        <option value="en">English (EN)</option>
+        <option value="hi">हिंदी (HI)</option>
+        <option value="mr">मराठी (MR)</option>
+        <option value="kn">ಕನ್ನಡ (KN)</option>
+        <option value="bn">বাংলা (BN)</option>
+      </select>
+      <button id="theme-toggle" class="theme-toggle-btn">🌙</button>
+      <a href="/login/" class="btn btn-outline" data-i18n="login">Login</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="auth-wrapper" style="max-width: 540px;">
+      <div class="glass-card">
+        <div class="auth-header">
+          <div style="font-size: 2.8rem; margin-bottom: 0.5rem;">📝</div>
+          <h2 data-i18n="register">Create JanSetu Account</h2>
+          <p class="text-muted" style="font-size: 0.88rem; margin-top: 4px;">Register as a Citizen, Validator, or Public Official</p>
+        </div>
+
+        <form id="register-form">
+          <div class="form-group">
+            <label>Select User Role</label>
+            <select id="role-select" class="form-control" required>
+              <option value="citizen">Citizen (File & Track Grievances)</option>
+              <option value="validator">Validator (Inspect & Verify Reports)</option>
+              <option value="official">Public Official (Resolve & Update Status)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" id="fullname-input" class="form-control" placeholder="e.g. Rajesh Kumar" required>
+          </div>
+
+          <div class="form-group">
+            <label>Username</label>
+            <input type="text" id="username-input" class="form-control" placeholder="e.g. rajesh2026" required>
+          </div>
+
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" id="email-input" class="form-control" placeholder="e.g. rajesh@example.com" required>
+          </div>
+
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" id="phone-input" class="form-control" placeholder="e.g. 9876543210">
+          </div>
+
+          <div class="form-group" id="dept-group" style="display: none;">
+            <label>Department (For Public Officials)</label>
+            <input type="text" id="dept-input" class="form-control" placeholder="e.g. Municipal Solid Waste / Roads & Highways">
+          </div>
+
+          <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="password-input" class="form-control" placeholder="••••••••" required>
+          </div>
+
+          <button type="submit" id="reg-btn" class="btn btn-primary" style="width: 100%; justify-content: center; margin-top: 1rem; padding: 0.75rem;">
+            Create Account →
+          </button>
+        </form>
+
+        <div style="margin-top: 1.5rem; text-align: center; font-size: 0.88rem;" class="text-muted">
+          Already registered? <a href="/login/" style="color: var(--primary); font-weight: 600;">Sign In</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2026 JanSetu AI – Role-Based Governance Portal</p>
+  </footer>
+
+  <script src="/static/js/i18n.js"></script>
+  <script src="/static/js/app.js"></script>
+  <script>
+    const roleSelect = document.getElementById('role-select');
+    const deptGroup = document.getElementById('dept-group');
+
+    roleSelect.addEventListener('change', () => {
+      if (roleSelect.value === 'official') {
+        deptGroup.style.display = 'flex';
+      } else {
+        deptGroup.style.display = 'none';
+      }
+    });
+
+    document.getElementById('register-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const regBtn = document.getElementById('reg-btn');
+      
+      const payload = {
+        role: roleSelect.value,
+        full_name: document.getElementById('fullname-input').value.trim(),
+        username: document.getElementById('username-input').value.trim(),
+        email: document.getElementById('email-input').value.trim(),
+        phone: document.getElementById('phone-input').value.trim(),
+        department: document.getElementById('dept-input').value.trim(),
+        password: document.getElementById('password-input').value
+      };
+
+      regBtn.disabled = true;
+      regBtn.innerText = "Creating Account...";
+
+      try {
+        const data = await apiFetch('/api/auth/register/', {
+          method: 'POST',
+          body: JSON.stringify(payload)
+        });
+
+        localStorage.setItem('jansetu_token', data.token);
+        localStorage.setItem('jansetu_user', JSON.stringify(data.user));
+
+        showToast("Account created successfully! Redirecting...", "success");
+
+        setTimeout(() => {
+          window.location.href = `/${data.user.role}-dashboard/`;
+        }, 1000);
+
+      } catch (err) {
+        showToast(err.message, "error");
+        regBtn.disabled = false;
+        regBtn.innerText = "Create Account →";
+      }
+    });
+  </script>
+</body>
+</html>
